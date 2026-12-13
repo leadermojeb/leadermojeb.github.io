@@ -10,15 +10,6 @@
   <h1>{{ sec.title }}</h1>
   <p class="page-desc">{{ sec.description }}</p>
 
-  {% if cats %}
-  <nav class="chips" aria-label="التصنيفات">
-    <a href="{{ root }}{{ section }}/"{% if not active %} aria-current="page"{% endif %}>الكل</a>
-    {% for c in cats %}
-    <a href="{{ root }}{{ section }}/{{ c.id }}/"{% if active and active.id == c.id %} aria-current="page"{% endif %}>{{ c.title }}{% if c.count %} <span class="chip-count">{{ c.count }}</span>{% endif %}</a>
-    {% endfor %}
-  </nav>
-  {% endif %}
-
   {% if items %}
   <div class="filter">
     <label for="q" class="visually-hidden">ابحث في {{ active.title if active else sec.title }}</label>
@@ -39,7 +30,7 @@
       </a>
       <div class="meta">
         <time datetime="{{ p.date }}">{{ p.date_label }}</time>
-        {% if p.category and not active %}<a class="meta-cat" href="{{ root }}{{ section }}/{{ p.category }}/">{{ p.category_title }}</a>{% endif %}
+        {% if p.category %}<span class="meta-cat">{{ p.category_title }}</span>{% endif %}
         {% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}
       </div>
     </li>

@@ -181,10 +181,6 @@ def build():
     for sec in SECTIONS:
         write(f"{sec}/index.html", "section.html", section=sec, items=posts[sec],
               cats=cats[sec], active=None, page=sec)
-        for c in cats[sec]:
-            items = [p for p in posts[sec] if p["category"] == c["id"]]
-            write(f"{sec}/{c['id']}/index.html", "section.html", section=sec, items=items,
-                  cats=cats[sec], active=c, page=sec)
         for p in posts[sec]:
             write(f"{sec}/{p['slug']}/index.html", "article.html", post=p, page=sec, lastmod=p["date"])
 
