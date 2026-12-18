@@ -52,7 +52,7 @@
     {% if site.tagline %}<p class="hero-tagline" dir="ltr">{{ site.tagline }}</p>{% endif %}
   </div>
   <div class="hero-text">
-    <p class="lead">{{ site.intro }}</p>
+    {% if site.intro %}<p class="lead">{{ site.intro }}</p>{% endif %}
     <p class="lead">{{ site.purpose }}</p>
   </div>
 </section>
